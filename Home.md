@@ -9,7 +9,7 @@ maven settings.xml 에 아래 내용을 추가한다
                       https://maven.apache.org/xsd/settings-1.0.0.xsd">
   <mirrors>
     <mirror>
-      <id>**anonymous**</id>
+      <id>anonymous</id>
       <mirrorOf>*</mirrorOf>
       <name>Local nexus repository.</name>
       <url>http://x.x.x.x:18081/nexus/content/groups/public/</url>
@@ -17,7 +17,7 @@ maven settings.xml 에 아래 내용을 추가한다
   </mirrors>
   <servers>
     <server>
-      <id>**anonymous**</id>
+      <id>anonymous</id>
       <username>user01</username>
       <password>password01</password>
     </server>
@@ -40,7 +40,7 @@ maven project pom.xml 에 반드시 해당 서버 id 를 맞춰 준다.
 	<!-- Repository -->
 	<repositories>
 		<repository>
-			<id>**anonymous**</id>
+			<id>anonymous</id>
 			<url>http://x.x.x.x:18081/nexus/content/groups/public</url>
 			<snapshots>
 				<updatePolicy>always</updatePolicy>
@@ -48,3 +48,5 @@ maven project pom.xml 에 반드시 해당 서버 id 를 맞춰 준다.
 		</repository>
 	</repositories>
 ~~~
+
+**mirrors.mirror.id 와 servers.server.id 와 repositories.repository.id 가 모두 anonymous 로 일치해야 정상동작 한다.**
